@@ -111,7 +111,7 @@ if (pre && form) form.service.value = pre;
   document.querySelectorAll('.page-hero').forEach(h => {
     const green = !!h.closest('.green');
     layer(h, [
-      ['cube', 78, { top: '18%', left: '6%' }, { depth: .8 }],
+      ['cube', 70, { top: '6%', left: '2%' }, { depth: .8 }],
       ['ring', 150, { bottom: '-6%', right: '5%' }, { depth: .5 }],
       [green ? 'sphere.green' : 'sphere', 64, { top: '12%', right: '10%' }, { depth: .7 }],
       ['sphere.lilac', 34, { bottom: '14%', left: '16%' }, { depth: 1, hideSm: true }],
