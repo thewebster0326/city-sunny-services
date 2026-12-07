@@ -155,3 +155,52 @@ if (pre && form) form.service.value = pre;
   if (fine) addEventListener('mousemove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; req(); });
   update();
 })();
+
+// ---------- custom cursor ----------
+(() => {
+  if (!fine) return;
+  const root = document.documentElement;
+  root.classList.add('has-cursor');
+  const dot = Object.assign(document.createElement('div'), { className: 'cur-dot' });
+  const ring = Object.assign(document.createElement('div'), { className: 'cur-ring', innerHTML: '<span></span>' });
+  const label = ring.firstChild;
+  document.body.append(ring, dot);
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+  addEventListener('mousemove', e => {
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate3d(${x}px,${y}px,0)`;
+    root.classList.remove('cur-hidden');
+  });
+  const loop = () => {
+    rx += (x - rx) * (calm ? 1 : .18); ry += (y - ry) * (calm ? 1 : .18);
+    ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+  document.addEventListener('mouseleave', () => root.classList.add('cur-hidden'));
+  addEventListener('mousedown', () => root.classList.add('cur-down'));
+  addEventListener('mouseup', () => root.classList.remove('cur-down'));
+
+  const labels = [['.ba', 'Drag'], ['.flip', 'Flip'], ['.carousel-wrap', 'Pause'], ['.wa-float, .btn.wa', 'Chat'], ['.photo, .round, .flyer-img', 'View']];
+  document.addEventListener('mouseover', e => {
+    const t = e.target;
+    const lab = labels.find(([sel]) => t.closest(sel) && !(sel === '.flip' && t.closest('a')));
+    root.classList.toggle('cur-label', !!lab);
+    label.textContent = lab ? lab[1] : '';
+    root.classList.toggle('cur-link', !lab && !!t.closest('a, button, summary, label, select'));
+    root.classList.toggle('cur-text', !!t.closest('input:not([type=range]), textarea'));
+    root.classList.toggle('cur-dark', !!t.closest('.dark, footer, .cta, .info, .plan'));
+  });
+
+  // little heart burst on click
+  if (!calm) addEventListener('click', e => {
+    for (let i = 0; i < 5; i++) {
+      const h = Object.assign(document.createElement('div'), { className: 'cur-heart', textContent: '♥' });
+      const a = (Math.PI * 2 * i) / 5 + Math.random() * .5, d = 18 + Math.random() * 16;
+      h.style.left = e.clientX + 'px'; h.style.top = e.clientY + 'px';
+      h.style.setProperty('--t', `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px)`);
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 900);
+    }
+  });
+})();

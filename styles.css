@@ -279,3 +279,29 @@ section>.container,.hero>.container,.page-hero>.container,section>.ribbon{positi
 .dark .bubble{border-color:rgba(255,255,255,.4)}
 .dark .o3d{opacity:.85}
 @media(max-width:640px){.o3d.hide-sm{display:none}}
+
+/* ---------- custom cursor ---------- */
+@media (pointer:fine){
+  html.has-cursor,html.has-cursor *{cursor:none!important}
+  html.has-cursor input,html.has-cursor textarea,html.has-cursor select{cursor:text!important}
+  html.has-cursor select{cursor:pointer!important}
+}
+.cur-dot,.cur-ring,.cur-heart{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;will-change:transform}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--rose);box-shadow:0 0 10px rgba(214,51,122,.6);transition:width .2s,height .2s,margin .2s,opacity .2s}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid rgba(142,36,99,.55);display:grid;place-items:center;
+  transition:width .3s cubic-bezier(.2,.8,.2,1),height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s,opacity .3s}
+.cur-ring span{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:0;transition:opacity .2s}
+html.cur-link .cur-ring{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(236,92,151,.14);border-color:var(--rose)}
+html.cur-link .cur-dot{width:4px;height:4px;margin:-2px 0 0 -2px}
+html.cur-label .cur-ring{width:78px;height:78px;margin:-39px 0 0 -39px;background:linear-gradient(135deg,var(--rose),var(--plum));border-color:transparent;box-shadow:0 10px 26px rgba(142,36,99,.35)}
+html.cur-label .cur-ring span{opacity:1}
+html.cur-label .cur-dot{opacity:0}
+html.cur-text .cur-ring{opacity:0}
+html.cur-text .cur-dot{width:3px;height:26px;margin:-13px 0 0 -1.5px;border-radius:2px}
+html.cur-down .cur-ring{width:28px;height:28px;margin:-14px 0 0 -14px;background:rgba(236,92,151,.25)}
+html.cur-hidden .cur-dot,html.cur-hidden .cur-ring{opacity:0}
+.dark-zone .cur-ring{border-color:rgba(255,255,255,.7)}
+html.cur-dark .cur-ring{border-color:rgba(255,255,255,.75)}
+html.cur-dark .cur-dot{background:var(--gold);box-shadow:0 0 10px rgba(246,211,101,.7)}
+.cur-heart{font-size:14px;color:var(--pink);margin:-7px 0 0 -7px;animation:heartPop .9s ease-out forwards}
+@keyframes heartPop{to{transform:var(--t) translateY(-40px) scale(.4);opacity:0}}
