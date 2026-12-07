@@ -94,3 +94,4 @@ footer a{text-decoration:none}footer a:hover{color:var(--sun)}
 .nav .btn{display:none}
 }
 @media(max-width:600px){.grid-3,.steps,.stat-row,.foot-grid{grid-template-columns:1fr}.cta-band{padding:36px}section{padding:64px 0}}
+.hero-card p{color:#C5CCDD;margin:6px 0 0;font-size:1rem}
